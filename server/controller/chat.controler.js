@@ -6,6 +6,7 @@ export const handleChat = async (req, res) => {
     const { query, history } = req.body;
     const vectorStore = getVectorStore();
 
+    let sources = [];
     if (!vectorStore) {
       return res.status(400).json({
         message: "Vector store not initialized. Call /split first.",
@@ -25,7 +26,10 @@ export const handleChat = async (req, res) => {
     }
 
     const context = filtered.map(([doc]) => doc.pageContent).join("\n\n");
-
+    sources = filtered.map(([doc, score]) => ({
+      content: doc.pageContent.slice(0, 200),
+      score,
+    }));
     if (!context.trim()) {
       return res.json({
         answer: "It is not clearly defined in the document.",
@@ -102,6 +106,7 @@ ${query}
     return res.json({
       answer: parsedAnswer.answer,
       success: true,
+      sources,
     });
   } catch (err) {
     console.error(err);
