@@ -1,6 +1,5 @@
 import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
 
-
 import { MemoryVectorStore } from "@langchain/classic/vectorstores/memory";
 import { PDFParse } from "pdf-parse";
 import mammoth from "mammoth";
@@ -38,13 +37,15 @@ export const splitText = async (req, res) => {
         const result = await mammoth.extractRawText({ path: path });
         text = result.value;
       }
+
+      fs.unlinkSync(req.file.path);
     } else {
       text = req.body.data;
     }
 
     const splitter = new RecursiveCharacterTextSplitter({
-      chunkSize: 300,
-      chunkOverlap: 100,
+      chunkSize: 600,
+      chunkOverlap: 200,
     });
 
     const docs = await splitter.createDocuments([text]);

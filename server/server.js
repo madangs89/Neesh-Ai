@@ -2,11 +2,18 @@ import dotenv from "dotenv";
 dotenv.config();
 import express from "express";
 
+import cors from "cors";
 import upload from "./configs/multer.js";
 import splitRouter from "./routes/split.route.js";
 import chatRouter from "./routes/chat.routes.js";
 
 const app = express();
+
+app.use(
+  cors({
+    origin: "*",
+  }),
+);
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

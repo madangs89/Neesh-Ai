@@ -6,12 +6,20 @@ export const useDocument = () => {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState(null);
 
-  const upload = async (file, onSuccess) => {
+  const upload = async ({ file, text }, onSuccess) => {
     setUploading(true);
     setError(null);
+
     try {
-      await uploadDocument(file);
-      setDocName(file.name);
+      await uploadDocument({ file, text });
+
+      // 👇 set proper name
+      if (file) {
+        setDocName(file.name);
+      } else {
+        setDocName("Manual Text");
+      }
+
       if (onSuccess) onSuccess();
     } catch {
       setError("Upload failed. Please try again.");
