@@ -10,7 +10,7 @@ const ChatInput = ({ onSend, disabled }) => {
   };
 
   return (
-    <div className="sticky bottom-0 bg-white py-3 border-t">
+    <div className="border-t bg-white py-3">
       <div className="flex gap-2">
         <input
           value={text}

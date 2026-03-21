@@ -24,6 +24,7 @@ export const useChat = () => {
       const botMsg = {
         role: "model",
         content: data.answer || "It is not clearly defined in the document.",
+        sources: data.sources || [],
       };
       setMessages((prev) => [...prev, botMsg]);
     } catch {

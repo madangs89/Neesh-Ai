@@ -10,3 +10,12 @@ body { background: #f5f4fc; }
 .scrollbar-thin::-webkit-scrollbar { width: 3px; }
 .scrollbar-thin::-webkit-scrollbar-thumb { background: #ddd; border-radius: 4px; }
 .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar (Firefox) */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

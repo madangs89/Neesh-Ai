@@ -17,7 +17,6 @@ export const handleChat = async (req, res) => {
 
     const response = await vectorStore.similaritySearchWithScore(query, 3);
 
-    console.log(response);
 
     const filtered = response.slice(0, 3);
 
@@ -30,8 +29,6 @@ export const handleChat = async (req, res) => {
     }
 
     const context = filtered.map(([doc]) => doc.pageContent).join("\n\n");
-
-    console.log(context);
 
     sources = filtered.map(([doc, score]) => ({
       content: doc.pageContent.slice(0, 200),
@@ -106,6 +103,7 @@ ${query}
       sources,
     });
   } catch (err) {
+    console.error("Error in handleChat:", err);
     return res.status(500).json({
       message: "An error occurred while processing the request.",
       success: false,

@@ -22,7 +22,6 @@ function App() {
 
   return (
     <div className="flex h-screen bg-gray-50 overflow-hidden">
-      {/* Sidebar */}
       <Sidebar
         open={sidebarOpen}
         setOpen={setSidebarOpen}
@@ -30,11 +29,10 @@ function App() {
         docName={docName}
       />
 
-      {/* Main */}
-      <div className="flex flex-col flex-1">
+      <div className="flex flex-col flex-1 min-h-0">
         <Topbar docName={docName} onMenu={() => setSidebarOpen(true)} />
 
-        <div className="flex flex-col flex-1 max-w-4xl w-full mx-auto px-4">
+        <div className="flex flex-col flex-1 max-w-4xl w-full mx-auto px-4 overflow-hidden min-h-0">
           <UploadZone
             docName={docName}
             uploading={uploading}
@@ -43,7 +41,11 @@ function App() {
             onReplace={handleReplace}
           />
 
-          <ChatArea messages={messages} loading={loading} docName={docName} />
+          <ChatArea
+            messages={messages}
+            loading={loading}
+            docName={docName}
+          />
 
           <ChatInput onSend={ask} disabled={!docName || loading} />
         </div>
